@@ -1,4 +1,7 @@
 # Ajuste de buffer e janela
+# Liberar só na janela atual (sem alterar o sistema):
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
 $largura = 160
 $altura = 40
 # Prevenção de erro caso o console não suporte redimensionamento direto
@@ -66,13 +69,18 @@ $opcoes[27] = "Config. Barra de tarefas" # Texto que aparecerá na coluna 1
 $opcoes[28] = "Config. de Tela" # Texto que aparecerá na coluna 1
 $opcoes[29] = "Desligar o Computador'" # Texto que aparecerá na coluna 1
 $opcoes[30] = "Reiniciar o Computador" # Texto que aparecerá na coluna 1
-$opcoes[31] = "Abrir app 'teclado virtual'" # Texto que aparecerá na coluna 1
-$opcoes[32] = "Abrir app 'Paint'" # Texto que aparecerá na coluna 1
-$opcoes[33] = "Abrir app 'Bloco de notas''" # Texto que aparecerá na coluna 1
-$opcoes[34] = "Abrir app 'Calculadora''" # Texto que aparecerá na coluna 1
-$opcoes[35] = "Abrir app 'Windows Explorer''" # Texto que aparecerá na coluna 1
-$opcoes[36] = "Abrir 'Ger. de tarefas'" # Texto que aparecerá na coluna 1
-$opcoes[37] = "Abrir 'Notificacoes'" # Texto que aparecerá na coluna 1
+$opcoes[31] = "Abrir app 'teclado virtual'" # Texto que aparecerá na coluna 2
+$opcoes[32] = "Abrir app 'Paint'" # Texto que aparecerá na coluna 2
+$opcoes[33] = "Abrir app 'Bloco de notas''" # Texto que aparecerá na coluna 2
+$opcoes[34] = "Abrir app 'Calculadora''" # Texto que aparecerá na coluna 2
+$opcoes[35] = "Abrir app 'Windows Explorer''" # Texto que aparecerá na coluna 2
+$opcoes[36] = "Abrir 'Ger. de tarefas'" # Texto que aparecerá na coluna 2
+$opcoes[37] = "Abrir 'Notificacoes'" # Texto que aparecerá na coluna 2
+$opcoes[38] = "Abrir 'P. de energia' classico" # Texto que aparecerá na coluna 2
+$opcoes[39] = "Abrir 'P. de energia' moderno" # Texto que aparecerá na coluna 2
+$opcoes[40] = "Abrir 'Prog. e recursos' " # Texto que aparecerá na coluna 2
+$opcoes[41] = "Abrir 'Prog. padrao'" # Texto que aparecerá na coluna 2
+$opcoes[42] = "Abrir 'Propr. do sistema'" # Texto que aparecerá na coluna 2
 $opcoes[61] = "Abrir Fontes" # Texto que aparecerá na coluna 1
 
 do {
@@ -345,6 +353,47 @@ do {
         Write-Host "Para abrir o painel de notificacoes pressione 'Windows + N' " -ForegroundColor Green
         Write-Host "Aprenda configurar as notificacoes do Windows" -ForegroundColor Green
         Start-Process "ms-settings:notifications"
+    }
+
+    38 { 
+         Write-Host "Abrir 'Plano de energia' classico..." -ForegroundColor Green
+        Write-Host "Comando (teclado): windows + R" -ForegroundColor DarkYellow
+        Write-Host "Objetivo: Abrir a 'Configuracoes de energia' " -ForegroundColor Green
+        Write-Host "Para abrir a janela, digite 'Windows + R' " -ForegroundColor Green
+        Write-Host "Em seguida digite 'powercfg.cpl'" -ForegroundColor Green
+        Start-Process "powercfg.cpl"
+    }
+    39 { 
+         Write-Host "Abrir 'Plano de energia' moderno..." -ForegroundColor Green
+        Write-Host "Comando executado no terminal" -ForegroundColor DarkYellow
+        Write-Host "Objetivo: Abrir a 'Configuracoes de energia' moderno" -ForegroundColor Green
+        Write-Host "Para abrir a janela, digite 'cmd' " -ForegroundColor Green
+        Write-Host "Em seguida digite no terminal 'start ms-settings:powersleep'" -ForegroundColor Green
+        Start-Process "ms-settings:powersleep"
+    }
+    40 { 
+         Write-Host "Abrir 'Programas e recursos'..." -ForegroundColor Green
+        Write-Host "Comando (teclado): windows+R > digite: appwiz.cpl " -ForegroundColor DarkYellow
+        Write-Host "Objetivo: Desinstalar e alterar programas" -ForegroundColor Green
+        Write-Host "Para abrir a janela, digite 'Windows + R' " -ForegroundColor Green
+        Write-Host "Em seguida digite 'appwiz.cpl'" -ForegroundColor Green
+        Start-Process "appwiz.cpl"
+    }
+    41 { 
+         Write-Host "Abrir 'Programas padrao'..." -ForegroundColor Green
+        Write-Host "Comando (teclado): windows+R > digite: ms-settings:defaultapps " -ForegroundColor DarkYellow
+        Write-Host "Objetivo: Desinstalar e alterar programas" -ForegroundColor Green
+        Write-Host "Para abrir a janela, digite 'Windows + R' " -ForegroundColor Green
+        Write-Host "Em seguida digite 'ms-settings:defaultapps'" -ForegroundColor Green
+        Start-Process "ms-settings:defaultapps"
+    }
+    42 { 
+         Write-Host "Abrir 'Propriedades do sistema'..." -ForegroundColor Green
+        Write-Host "Comando (teclado): windows+R > digite: sysdm.cpl " -ForegroundColor DarkYellow
+        Write-Host "Objetivo: criar ponto de restauracao" -ForegroundColor Green
+        Write-Host "Para abrir a janela, digite 'Windows + R' " -ForegroundColor Green
+        Write-Host "Em seguida digite 'sysdm.cpl'" -ForegroundColor Green
+        Start-Process "sysdm.cpl"
     }
 
                 61 { 
