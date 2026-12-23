@@ -60,6 +60,17 @@ $comandos = @{
     50 = @{ Titulo = "Firewall do Windows";     Cmd = "firewall.cpl";                Args = "";                                      Obj = "Ativar/desativar Firewall por perfil de rede" }
     51 = @{ Titulo = "Windows Update";          Cmd = "wuapp.exe";                   Args = "";                                      Obj = "Verificar e instalar atualizacoes do Windows 7" }
     52 = @{ Titulo = "Backup e Restauracao";    Cmd = "sdclt.exe";                   Args = "";                                      Obj = "Criar imagem do sistema e disco de reparo" }
+
+ 53  = @{ Titulo = "Monitor de Desempenho";   Cmd = "perfmon";             Args = ""; Obj = "Coletar metricas e relatorios de hardware" }
+    54  = @{ Titulo = "Diagnostico de Memoria";  Cmd = "mdsched";             Args = ""; Obj = "Agendar teste de RAM na reinicializacao" }
+    55  = @{ Titulo = "Usuarios e Grupos Loc";   Cmd = "lusrmgr.msc";         Args = ""; Obj = "Gerenciar contas e grupos (Pro/Ultimate)" }
+    56  = @{ Titulo = "Gerenc. de Certificados"; Cmd = "certmgr.msc";         Args = ""; Obj = "Visualizar certificados digitais do usuario" }
+    57  = @{ Titulo = "Pol. Seguranca Local";    Cmd = "secpol.msc";          Args = ""; Obj = "Configurar politicas de senha e auditoria" }
+    58  = @{ Titulo = "Compartilhamentos";       Cmd = "fsmgmt.msc";          Args = ""; Obj = "Monitorar pastas compartilhadas e sessoes" }
+    59  = @{ Titulo = "Gerenc. de Impressao";    Cmd = "printmanagement.msc"; Args = ""; Obj = "Administrar impressoras e filas (Pro/Ultimate)" }
+    60  = @{ Titulo = "Mapa de Caracteres";      Cmd = "charmap";             Args = ""; Obj = "Copiar simbolos e caracteres especiais" }
+
+
 ### Bloco 2 de 3: Opções 61 a 120 (CMD, Redes e WMI)
 #Cole imediatamente abaixo da linha 60 (sem pular linhas em branco extras se não quiser):
 
@@ -116,6 +127,15 @@ $comandos = @{
     110 = @{ Titulo = "Info Memoria RAM";        Cmd = "Get-WmiObject Win32_PhysicalMemory | Format-Table BankLabel,Capacity,Speed,Manufacturer"; Args = ""; Obj = "Ver pentes de RAM e frequencia"; Tipo = "PS" }
     111 = @{ Titulo = "Placa-Mae e BIOS";        Cmd = "Get-WmiObject Win32_BIOS | Format-List Manufacturer,SMBIOSBIOSVersion,ReleaseDate"; Args = ""; Obj = "Consultar fabricante e versao da BIOS"; Tipo = "PS" }
     112 = @{ Titulo = "Status Firewall (Netsh)"; Cmd = "netsh advfirewall show allprofiles state"; Args = ""; Obj = "Ver status dos perfis de Firewall no Win7"; Tipo = "Console" }
+        113 = @{ Titulo = "Config. Proxy (Netsh)";   Cmd = "netsh winhttp show proxy";             Args = ""; Obj = "Verificar configuracao de proxy do sistema"; Tipo = "Console" }
+    114 = @{ Titulo = "Variaveis de Ambiente";   Cmd = "Get-ChildItem Env: | Format-Table Name,Value"; Args = ""; Obj = "Listar todas as variaveis de ambiente ativas"; Tipo = "PS" }
+    115 = @{ Titulo = "Apps na Inicializacao";   Cmd = "Get-WmiObject Win32_StartupCommand | Format-Table Name,Command,Location"; Args = ""; Obj = "Auditar programas configurados no boot"; Tipo = "PS" }
+    116 = @{ Titulo = "Impressoras Instaladas";  Cmd = "Get-WmiObject Win32_Printer | Format-Table Name,DriverName,PortName"; Args = ""; Obj = "Listar impressoras e portas via WMI"; Tipo = "PS" }
+    117 = @{ Titulo = "Tarefas Agendadas (CMD)"; Cmd = "schtasks /query /fo TABLE | more";   Args = ""; Obj = "Listar tarefas agendadas no Windows 7"; Tipo = "Console" }
+    118 = @{ Titulo = "Verificar Disco (CHKDSK)";Cmd = "chkdsk C:";                            Args = ""; Obj = "Verificar integridade do sistema de arquivos NTFS"; Tipo = "Console" }
+    119 = @{ Titulo = "Reparar Sistema (DISM)";  Cmd = "dism /online /get-packages | more";    Args = ""; Obj = "Listar pacotes e atualizacoes integradas"; Tipo = "Console" }
+    120 = @{ Titulo = "Ajuda Comandos PS 2.0";   Cmd = "Get-Command -CommandType Cmdlet | Select-Object -First 25 Name,PSSnapIn"; Args = ""; Obj = "Explorar cmdlets nativos do PowerShell"; Tipo = "PS" }
+
 }
 
 
